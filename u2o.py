@@ -99,6 +99,7 @@ from unicodedata import normalize
 HAVELXML = False
 with suppress(ImportError):
     import lxml.etree as et  # nosec
+
     HAVELXML = True
 
 # disable garbage collector as it's not needed for this converter
@@ -112,7 +113,7 @@ META = {
     "USFM": "3.0",  # Targeted USFM version
     "OSIS": "2.1.1",  # Targeted OSIS version
     "VERSION": "0.7",  # THIS SCRIPT version
-    "DATE": "2026-05-16",  # THIS SCRIPT revision date
+    "DATE": "2027-01-01",  # THIS SCRIPT revision date
 }
 
 # -------------------------------------------------------------------------- #
@@ -1136,8 +1137,8 @@ USFMRE: re.Pattern[str] = re.compile(
 
 # regex to fix chapter markers... they need to be on a separate line
 CHAPFIXRE: re.Pattern[str] = re.compile(
-        r"""(\\c +\w+)\s*""",
-        re.U,
+    r"""(\\c +\w+)\s*""",
+    re.U,
 )
 
 # -------------------------------------------------------------------------- #
@@ -1417,7 +1418,7 @@ def reflow(flowtext: str) -> str:
 
     def reflowpar(text: str) -> str:
         """Put (almost) all paragraph tags on separate lines."""
-        return reduce(lambda x, y: x.replace(f"{y} ", f"\n{y} "), PARFLOW, text)
+        return reduce(lambda x, y: x.replace(f"{y} ", f"\n{y} "), PARFLOW, f"{text} ")
 
     def fixlines(text: str) -> str:
         """Fix various potential issues with lines of text."""
@@ -2898,7 +2899,6 @@ def processfiles(
     books: dict[str, str] = {}
     descriptions: dict[str, str] = {}
     booklist: list[str] = []
-
 
     # get username from operating system
     username = {True: getenv("LOGNAME"), False: getenv("USERNAME")}[
