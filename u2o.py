@@ -1711,7 +1711,7 @@ def c2o_titlepar(blocktext: str) -> str:
         text = f"{pstart}{line[2].strip()}"
         # handle b  and ib tags in paragraphs and poetry...
         if text.endswith("\\b") or text.endswith("\\ib"):
-            text = f'{text.rstrip("\\b").rstrip("\\ib")}<!-- b -->'
+            text = f'{text.removesuffix("\\b").removesuffix("\\ib")}<!-- b -->'
         elif r"\b " in text or r"\ib" in text:
             text = text.replace("\\b ", "<!-- b -->").replace("\\ib ", "<!-- b -->")
 
