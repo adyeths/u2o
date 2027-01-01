@@ -3020,7 +3020,6 @@ def processfiles(
     with StringIO() as newdoc:
         newdoc.write(
             osisdoc2.decode("utf_8")
-            .replace(" <note", "<note")
             .replace(" </p>", "</p>")
             .replace(" </item>", "</item>")
             .replace(" </l>", "</l>")
