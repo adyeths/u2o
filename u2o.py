@@ -1135,8 +1135,12 @@ USFMRE: re.Pattern[str] = re.compile(
 )
 
 # regex to fix chapter markers... they need to be on a separate line
+# * only spaces are consumed after the chapter number. the newline that
+#   reflow puts in front of a following paragraph style tag has to stay,
+#   otherwise that tag is no longer at the start of its line and is not
+#   processed.
 CHAPFIXRE: re.Pattern[str] = re.compile(
-        r"""(\\c +\w+)\s*""",
+        r"""(\\c +\w+) *""",
         re.U,
 )
 
