@@ -3028,6 +3028,7 @@ def processfiles(
             .replace(" </w>", "</w>")
             .replace("</w><transChange", "</w> <transChange")
             .replace("</transChange><w", "</transChange> <w")
+            .replace("</transChange><divineName", "</transChange> <divineName")
             .replace("</seg><seg", "</seg> <seg")
         )
         osisdoc2 = newdoc.getvalue().encode("utf_8")
